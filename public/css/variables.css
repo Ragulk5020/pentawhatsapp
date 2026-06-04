@@ -1,0 +1,86 @@
+/**
+ * Design Tokens & Core Theme Variables
+ */
+
+:root {
+    /* Color Palette - Light Theme */
+    --primary-color: #075E54;
+    --primary-light: #e0f2f1;
+    --secondary-color: #128C7E;
+    --accent-color: #25D366;
+    --accent-hover: #20ba5a;
+    
+    --bg-primary: #F0F2F5;
+    --bg-panel: #FFFFFF;
+    --bg-panel-header: #F0F2F5;
+    --bg-chat: #efeae2;
+    --bg-chat-darker: #e5ddd5;
+    --bg-active: #E9EDEF;
+    --bg-hover: #F5F6F6;
+    --bg-input: #FFFFFF;
+    --bg-input-panel: #F0F2F5;
+    
+    --text-primary: #111B21;
+    --text-secondary: #54656F;
+    --text-muted: #8696A0;
+    --text-on-primary: #FFFFFF;
+    
+    --border-color: #E9EDEF;
+    --border-dark: #D1D7DB;
+    
+    /* Message Bubble Colors - Light Theme */
+    --bubble-outgoing: #D9FDD3;
+    --bubble-incoming: #FFFFFF;
+    --bubble-text: #111B21;
+    --bubble-time: #667781;
+    --bubble-status: #53bdeb;
+
+    /* Shadow tokens */
+    --shadow-sm: 0 1px 2px rgba(11, 20, 26, 0.08);
+    --shadow-md: 0 4px 12px rgba(11, 20, 26, 0.1);
+    --shadow-lg: 0 8px 24px rgba(11, 20, 26, 0.15);
+
+    /* Dimensions */
+    --sidebar-width: 380px;
+    --right-panel-width: 340px;
+    --header-height: 60px;
+    --footer-height: 62px;
+}
+
+/* Dark Theme Variables */
+[data-theme="dark"] {
+    --primary-color: #128C7E;
+    --primary-light: #0d3d37;
+    --secondary-color: #075E54;
+    --accent-color: #25D366;
+    --accent-hover: #20ba5a;
+    
+    --bg-primary: #0b141a;
+    --bg-panel: #111b21;
+    --bg-panel-header: #202c33;
+    --bg-chat: #0b141a;
+    --bg-chat-darker: #080d11;
+    --bg-active: #2a3942;
+    --bg-hover: #202c33;
+    --bg-input: #2a3942;
+    --bg-input-panel: #202c33;
+    
+    --text-primary: #e9edef;
+    --text-secondary: #8696a0;
+    --text-muted: #667781;
+    --text-on-primary: #e9edef;
+    
+    --border-color: #222e35;
+    --border-dark: #374248;
+    
+    /* Message Bubble Colors - Dark Theme */
+    --bubble-outgoing: #005c4b;
+    --bubble-incoming: #202c33;
+    --bubble-text: #e9edef;
+    --bubble-time: #8696a0;
+    --bubble-status: #53bdeb;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4);
+}

@@ -1,0 +1,167 @@
+/**
+ * Admin Panel Dashboard & Audit Log Styles
+ */
+
+/* 1. Statistics Cards Grid */
+.admin-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background-color: var(--primary-light);
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.stat-icon.accent {
+    background-color: rgba(37, 211, 102, 0.1);
+    color: var(--accent-color);
+}
+
+.stat-icon.warning {
+    background-color: rgba(255, 179, 0, 0.1);
+    color: #ffb300;
+}
+
+.stat-info {
+    min-width: 0;
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* 2. Admin Management Tables */
+.admin-table-container {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 24px;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    text-align: left;
+}
+
+.admin-table th {
+    background-color: var(--bg-panel-header);
+    color: var(--text-primary);
+    font-weight: 600;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.admin-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-secondary);
+}
+
+.admin-table tr:hover td {
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+/* 3. Audit Logs Specific Details styling */
+.audit-action-badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 550;
+    text-transform: capitalize;
+}
+
+.audit-action-badge.login {
+    background-color: rgba(37, 211, 102, 0.1);
+    color: #128c7e;
+}
+
+.audit-action-badge.failed_login, .audit-action-badge.session_timeout {
+    background-color: rgba(244, 67, 54, 0.1);
+    color: #f44336;
+}
+
+.audit-action-badge.message_delete {
+    background-color: rgba(255, 179, 0, 0.1);
+    color: #b38600;
+}
+
+.audit-action-badge.user_creation, .audit-action-badge.role_change {
+    background-color: var(--primary-light);
+    color: var(--primary-color);
+}
+
+/* 4. Chart Panels containers */
+.charts-row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.chart-card {
+    flex: 1;
+    min-width: 300px;
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: var(--shadow-sm);
+}
+
+.chart-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 15px;
+    border-left: 3px solid var(--primary-color);
+    padding-left: 8px;
+}
+
+.chart-wrapper {
+    position: relative;
+    height: 250px;
+    width: 100%;
+}

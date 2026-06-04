@@ -1,0 +1,9 @@
+# Ignore upload attachments
+public/uploads/*
+!public/uploads/.htaccess
+
+# Ignore logs
+*.log
+scratch/
+.idea/
+.vscode/

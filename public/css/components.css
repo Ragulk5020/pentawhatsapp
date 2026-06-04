@@ -1,0 +1,728 @@
+/**
+ * Component and Micro-Interaction Styles (WhatsApp Web Style)
+ */
+
+/* 1. Header Toolbar Actions Icons */
+.action-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.action-btn:hover {
+    background-color: var(--bg-hover);
+    color: var(--primary-color);
+}
+
+.action-btn svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+/* 2. Global Search Box */
+.search-container {
+    padding: 8px 12px;
+    background-color: var(--bg-panel);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.search-input-wrapper {
+    display: flex;
+    align-items: center;
+    background-color: var(--bg-input-panel);
+    border-radius: 8px;
+    padding: 6px 12px;
+    flex-grow: 1;
+    border: 1px solid transparent;
+    transition: border-color 0.2s ease;
+}
+
+.search-input-wrapper:focus-within {
+    border-color: var(--primary-color);
+    background-color: var(--bg-panel);
+}
+
+.search-icon {
+    color: var(--text-muted);
+    margin-right: 8px;
+    display: flex;
+    align-items: center;
+}
+
+.search-icon svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+}
+
+.search-input {
+    border: none;
+    background: none;
+    outline: none;
+    width: 100%;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+}
+
+/* 3. Filter Category Tabs */
+.filter-tabs {
+    display: flex;
+    padding: 8px 12px;
+    gap: 6px;
+    background-color: var(--bg-panel);
+    border-bottom: 1px solid var(--border-color);
+    overflow-x: auto;
+    flex-shrink: 0;
+}
+
+.filter-tab {
+    padding: 6px 12px;
+    background-color: var(--bg-input-panel);
+    border-radius: 16px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+    white-space: nowrap;
+    border: none;
+    transition: all 0.2s ease;
+}
+
+.filter-tab:hover {
+    background-color: var(--border-dark);
+}
+
+.filter-tab.active {
+    background-color: var(--primary-light);
+    color: var(--primary-color);
+}
+
+/* 4. Conversations List Items */
+.convo-list-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    cursor: pointer;
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.15s ease;
+}
+
+.convo-list-item:hover {
+    background-color: var(--bg-hover);
+}
+
+.convo-list-item.active {
+    background-color: var(--bg-active);
+}
+
+.convo-avatar {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.convo-info {
+    flex-grow: 1;
+    min-width: 0; /* Important for ellipsis */
+}
+
+.convo-name-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 4px;
+}
+
+.convo-name {
+    font-weight: 550;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.convo-time {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.convo-msg-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.convo-last-msg {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+    flex-grow: 1;
+    margin-right: 8px;
+}
+
+.convo-last-msg.typing {
+    color: var(--accent-color);
+    font-weight: 500;
+}
+
+.badge {
+    background-color: var(--accent-color);
+    color: #fff;
+    border-radius: 50%;
+    min-width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: bold;
+    padding: 0 4px;
+}
+
+/* 5. Message Thread Area */
+.message-stream {
+    flex-grow: 1;
+    background-color: var(--bg-chat);
+    background-image: radial-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 0);
+    background-size: 24px 24px;
+    padding: 20px 5%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.message-date-divider {
+    align-self: center;
+    background-color: var(--bg-panel);
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    box-shadow: var(--shadow-sm);
+    margin: 10px 0;
+}
+
+.message-bubble-wrapper {
+    display: flex;
+    flex-direction: column;
+    max-width: 65%;
+    position: relative;
+    animation: slideIn 0.15s ease-out;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.message-bubble-wrapper.outgoing {
+    align-self: flex-end;
+}
+
+.message-bubble-wrapper.incoming {
+    align-self: flex-start;
+}
+
+.message-sender-name {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--secondary-color);
+    margin-bottom: 2px;
+}
+
+.message-bubble {
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 0.92rem;
+    line-height: 1.45;
+    color: var(--bubble-text);
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    word-break: break-word;
+}
+
+.outgoing .message-bubble {
+    background-color: var(--bubble-outgoing);
+    border-top-right-radius: 0;
+}
+
+.incoming .message-bubble {
+    background-color: var(--bubble-incoming);
+    border-top-left-radius: 0;
+}
+
+.message-time-status {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    font-size: 0.68rem;
+    color: var(--bubble-time);
+    margin-top: 4px;
+    text-align: right;
+    float: right;
+    margin-left: 12px;
+}
+
+.message-status-tick {
+    display: flex;
+    align-items: center;
+}
+
+.message-status-tick svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+}
+
+.message-status-tick.read {
+    color: var(--bubble-status);
+}
+
+/* Starred indicator */
+.msg-star-icon {
+    display: inline-block;
+    color: #ffb300;
+    margin-right: 3px;
+    vertical-align: middle;
+}
+
+/* 6. Message Actions Context Button */
+.msg-actions-trigger {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.message-bubble-wrapper:hover .msg-actions-trigger {
+    opacity: 1;
+}
+
+.msg-actions-trigger:hover {
+    background-color: rgba(0,0,0,0.05);
+    color: var(--text-primary);
+}
+
+/* 7. Action Context Dropdown Menu */
+.context-menu {
+    position: absolute;
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-lg);
+    border-radius: 8px;
+    z-index: 100;
+    width: 160px;
+    padding: 6px 0;
+}
+
+.context-menu-item {
+    padding: 8px 16px;
+    font-size: 0.88rem;
+    color: var(--text-primary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background-color 0.15s ease;
+}
+
+.context-menu-item:hover {
+    background-color: var(--bg-hover);
+}
+
+/* Reactions Bar in bubble hover */
+.reactions-tray {
+    display: flex;
+    background-color: var(--bg-panel);
+    border-radius: 20px;
+    padding: 4px 8px;
+    box-shadow: var(--shadow-md);
+    position: absolute;
+    top: -36px;
+    right: 0;
+    z-index: 50;
+    gap: 6px;
+    border: 1px solid var(--border-color);
+    animation: traySlide 0.15s ease;
+}
+
+@keyframes traySlide {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.reaction-emoji {
+    font-size: 1.15rem;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+    display: flex;
+    align-items: center;
+}
+
+.reaction-emoji:hover {
+    transform: scale(1.3);
+}
+
+/* Reaction Summary in bubble bottom */
+.message-reactions-badge {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    background-color: var(--bg-panel);
+    border-radius: 12px;
+    padding: 2px 6px;
+    font-size: 0.72rem;
+    box-shadow: var(--shadow-sm);
+    position: absolute;
+    bottom: -10px;
+    right: 8px;
+    cursor: pointer;
+    border: 1px solid var(--border-color);
+}
+
+/* 8. Reply Preview Quotes */
+.reply-quote-wrapper {
+    background-color: rgba(0,0,0,0.03);
+    border-left: 4px solid var(--primary-color);
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.reply-quote-sender {
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 2px;
+}
+
+/* 9. Message Attachments */
+.attachment-preview {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: rgba(0,0,0,0.03);
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    border: 1px solid var(--border-color);
+}
+
+.attachment-icon {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+}
+
+.attachment-details {
+    flex-grow: 1;
+    min-width: 0;
+}
+
+.attachment-name {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.attachment-size {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.attachment-download-btn {
+    color: var(--primary-color);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.attachment-download-btn svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+.image-attachment-img {
+    max-width: 100%;
+    max-height: 220px;
+    border-radius: 6px;
+    cursor: pointer;
+    object-fit: cover;
+    margin-bottom: 4px;
+}
+
+/* 10. Message Input Panel Bottom Bar */
+.message-input-panel {
+    height: var(--footer-height);
+    background-color: var(--bg-input-panel);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.input-field-wrapper {
+    flex-grow: 1;
+    background-color: var(--bg-input);
+    border-radius: 8px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    border: 1px solid transparent;
+}
+
+.input-field-wrapper:focus-within {
+    border-color: var(--border-dark);
+}
+
+.chat-input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: none;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+}
+
+/* Reply bar above message input panel */
+.reply-context-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--bg-panel-header);
+    border-bottom: 1px solid var(--border-color);
+    padding: 8px 16px;
+    flex-shrink: 0;
+    animation: traySlide 0.15s ease;
+}
+
+.reply-context-info {
+    border-left: 4px solid var(--primary-color);
+    padding-left: 10px;
+}
+
+/* 11. Overlays & Dialog Modals */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+.modal-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-content {
+    background-color: var(--bg-panel);
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 85vh;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: scale(0.95);
+    transition: transform 0.25s cubic-bezier(0.1, 0.9, 0.2, 1);
+}
+
+.modal-overlay.open .modal-content {
+    transform: scale(1);
+}
+
+.modal-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--bg-panel-header);
+}
+
+.modal-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.modal-body {
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.modal-footer {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    background-color: var(--bg-panel-header);
+}
+
+/* Forms in modals */
+.form-group-modal {
+    margin-bottom: 16px;
+}
+
+.form-group-modal label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.88rem;
+    font-weight: 550;
+    color: var(--text-primary);
+}
+
+.form-group-modal input, .form-group-modal textarea, .form-group-modal select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background-color: var(--bg-input);
+    color: var(--text-primary);
+    font-size: 0.92rem;
+    outline: none;
+}
+
+.form-group-modal input:focus, .form-group-modal textarea:focus, .form-group-modal select:focus {
+    border-color: var(--primary-color);
+}
+
+/* Custom buttons */
+.btn-primary {
+    background-color: var(--primary-color);
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--secondary-color);
+}
+
+.btn-secondary {
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 550;
+    cursor: pointer;
+}
+
+.btn-secondary:hover {
+    background-color: var(--border-color);
+}
+
+/* 12. In-Chat Poll Rendering styling */
+.poll-chat-card {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 12px;
+    margin: 8px 0;
+    width: 280px;
+    box-shadow: var(--shadow-sm);
+}
+
+.poll-question {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+}
+
+.poll-option-row {
+    margin-bottom: 8px;
+    cursor: pointer;
+}
+
+.poll-option-flex {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    margin-bottom: 4px;
+    position: relative;
+    z-index: 2;
+}
+
+.poll-bar-bg {
+    height: 24px;
+    background-color: var(--bg-input-panel);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    transition: all 0.2s ease;
+}
+
+.poll-bar-bg.voted {
+    border-color: var(--primary-color);
+}
+
+.poll-bar-fill {
+    height: 100%;
+    background-color: var(--primary-light);
+    width: 0%;
+    transition: width 0.4s ease;
+}
+
+.poll-option-row:hover .poll-bar-bg {
+    border-color: var(--text-muted);
+}
+.poll-meta {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-top: 10px;
+}
