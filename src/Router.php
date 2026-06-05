@@ -50,10 +50,15 @@ class Router {
         
         // Resolve subdirectory mapping
         $scriptName = $_SERVER['SCRIPT_NAME'] ?? '';
-        $baseDir = dirname($scriptName);
+        
+        // Since front controller is in public/, the actual app base is one level up
+        $baseDir = dirname(dirname($scriptName)); 
         $baseDir = str_replace('\\', '/', $baseDir);
         
-        if ($baseDir !== '/' && strpos($uri, $baseDir) === 0) {
+        // Strip trailing slash from baseDir just in case
+        $baseDir = rtrim($baseDir, '/');
+        
+        if ($baseDir !== '' && $baseDir !== '/' && strpos($uri, $baseDir) === 0) {
             $uri = substr($uri, strlen($baseDir));
         }
         

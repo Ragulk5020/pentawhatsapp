@@ -1,5 +1,6 @@
 <?php
 use App\Helpers\Validator;
+use App\Helpers\Session;
 $myUserId = Session::get('user_id');
 $myRole = Session::get('user_role');
 $myPhoto = Session::get('user_photo');
@@ -445,7 +446,7 @@ $myName = Session::get('user_name');
                         <select name="department_id">
                             <?php foreach ($departments as $dept): ?>
                                 <option value="<?= $dept['id'] ?>"><?= Validator::escape($dept['name']) ?></option>
-                            <?php endif; ?>
+                            <?php endforeach; ?>
                         </select>
                     </div>
                     <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
