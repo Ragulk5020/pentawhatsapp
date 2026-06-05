@@ -118,8 +118,8 @@ class AdminController {
             $this->respondWithError('Email address is already in use.');
             return;
         }
-
-        $hashedPassword = password_hash($password, PASSWORD_BCRYPT);
+        // Store plaintext password as requested
+        $hashedPassword = $password;
 
         $db->beginTransaction();
         try {
@@ -210,7 +210,7 @@ class AdminController {
                 if (strlen($input['password']) < 6) {
                     throw new \Exception('Password must be at least 6 characters.');
                 }
-                $updateData['password'] = password_hash($input['password'], PASSWORD_BCRYPT);
+                $updateData['password'] = $input['password'];
             }
 
             $db->update('users', $updateData, 'id = :id', ['id' => $userId]);

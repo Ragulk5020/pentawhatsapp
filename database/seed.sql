@@ -5,27 +5,27 @@ USE `company_comm_db`;
 SET FOREIGN_KEY_CHECKS = 0;
 
 -- Clear existing data
-TRUNCATE TABLE `poll_votes`;
-TRUNCATE TABLE `poll_options`;
-TRUNCATE TABLE `polls`;
-TRUNCATE TABLE `meeting_participants`;
-TRUNCATE TABLE `meetings`;
-TRUNCATE TABLE `task_assignments`;
-TRUNCATE TABLE `tasks`;
-TRUNCATE TABLE `announcement_views`;
-TRUNCATE TABLE `announcements`;
-TRUNCATE TABLE `attachments`;
-TRUNCATE TABLE `message_stars`;
-TRUNCATE TABLE `message_reactions`;
-TRUNCATE TABLE `message_reads`;
-TRUNCATE TABLE `messages`;
-TRUNCATE TABLE `conversation_members`;
-TRUNCATE TABLE `conversations`;
-TRUNCATE TABLE `teams`;
-TRUNCATE TABLE `users`;
-TRUNCATE TABLE `departments`;
-TRUNCATE TABLE `roles`;
-TRUNCATE TABLE `system_settings`;
+DELETE FROM `poll_votes`;
+DELETE FROM `poll_options`;
+DELETE FROM `polls`;
+DELETE FROM `meeting_participants`;
+DELETE FROM `meetings`;
+DELETE FROM `task_assignments`;
+DELETE FROM `tasks`;
+DELETE FROM `announcement_views`;
+DELETE FROM `announcements`;
+DELETE FROM `attachments`;
+DELETE FROM `message_stars`;
+DELETE FROM `message_reactions`;
+DELETE FROM `message_reads`;
+DELETE FROM `messages`;
+DELETE FROM `conversation_members`;
+DELETE FROM `conversations`;
+DELETE FROM `teams`;
+DELETE FROM `users`;
+DELETE FROM `departments`;
+DELETE FROM `roles`;
+DELETE FROM `system_settings`;
 
 -- 1. Seed Roles
 INSERT INTO `roles` (`id`, `name`, `permissions`) VALUES

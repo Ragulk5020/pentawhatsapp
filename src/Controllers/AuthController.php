@@ -215,7 +215,7 @@ class AuthController {
         $user = User::findByEmailOrEmpId($email);
         
         if ($user) {
-            $newHash = password_hash($newPassword, PASSWORD_BCRYPT);
+            $newHash = $newPassword;
             $db->update('users', [
                 'password' => $newHash,
                 'failed_logins' => 0,
